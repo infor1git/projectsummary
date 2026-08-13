@@ -20,9 +20,9 @@ if ($doc->getFromDB($docid)) {
     if ($is_superadmin || $doc->fields['users_id'] == $current_user) {
         // O GLPI cuida de apagar os vínculos e o arquivo físico quando fazemos um purge (1)
         $doc->delete(['id' => $docid], 1); 
-        Session::addMessageAfterRedirect("Sumário excluído com sucesso.", true, INFO);
+        Session::addMessageAfterRedirect("Relatório excluído com sucesso.", true, INFO);
     } else {
-        Session::addMessageAfterRedirect("Você não tem permissão para excluir este sumário.", false, ERROR);
+        Session::addMessageAfterRedirect("Você não tem permissão para excluir este relatório.", false, ERROR);
     }
 }
 

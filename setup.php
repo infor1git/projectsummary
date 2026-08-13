@@ -1,13 +1,13 @@
 <?php
 // Define a versão do plugin
-define('PROJECTSUMMARY_VERSION', '1.0.0');
+define('PROJECTSUMMARY_VERSION', '1.1.0');
 
 /**
  * Informações do Plugin
  */
 function plugin_version_projectsummary() {
     return [
-        'name'           => 'Project Summary',
+        'name'           => 'Relatórios de Projeto',
         'version'        => PROJECTSUMMARY_VERSION,
         'author'         => 'INFOR1',
         'license'        => 'GPLv3+',
@@ -53,5 +53,5 @@ function plugin_init_projectsummary() {
 
     // Registra as classes
     Plugin::registerClass('PluginProjectsummaryProject', ['addtabon' => ['Project']]);
-    Plugin::registerClass('PluginProjectsummaryConfig'); // Nova classe de configuração
+    Plugin::registerClass('PluginProjectsummaryConfig');
 }

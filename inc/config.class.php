@@ -5,27 +5,24 @@ if (!defined('GLPI_ROOT')) {
 
 class PluginProjectsummaryConfig extends CommonDBTM {
     
-    // Desativa a criação de logs de histórico automáticos para essa tabela
     static protected $notable = false;
 
     static function getTypeName($nb = 0) {
-        return 'Configuração Project Summary';
+        return 'Configuração de Relatórios de Projeto';
     }
 
     function showForm($id, $options = []) {
         global $CFG_GLPI;
 
-        // Carrega os dados do banco (ID sempre será 1)
         $this->getFromDB($id);
 
         echo "<form action='" . $CFG_GLPI["root_doc"] . "/plugins/projectsummary/front/config.form.php' method='post' enctype='multipart/form-data'>";
         echo "<div class='center'><table class='tab_cadre_fixe'>";
-        echo "<tr><th colspan='2'>Configurações do Gerador de Sumários (IA)</th></tr>";
+        echo "<tr><th colspan='2'>Configurações do Gerador de Relatórios (IA)</th></tr>";
         
         echo "<input type='hidden' name='_glpi_csrf_token' value='" . Session::getNewCSRFToken() . "'>";
-        echo "<input type='hidden' name='id' value='1'>"; // ID fixo
+        echo "<input type='hidden' name='id' value='1'>";
 
-        // Seleção do Provedor de IA
         echo "<tr class='tab_bg_1'>";
         echo "<td width='30%'>Provedor de Inteligência Artificial:</td>";
         echo "<td>";
@@ -39,13 +36,21 @@ class PluginProjectsummaryConfig extends CommonDBTM {
         Dropdown::showFromArray('ai_provider', $providers, ['value' => $this->fields['ai_provider']]);
         echo "</td></tr>";
 
-        // Campo da API Key
         echo "<tr class='tab_bg_1'>";
         echo "<td>Token / API Key da IA escolhida:</td>";
         echo "<td><input type='text' name='api_key' value='" . Html::cleanInputText($this->fields['api_key']) . "' size='60' autocomplete='off'></td>";
         echo "</tr>";
 
-        // Upload da Logomarca
+        echo "<tr class='tab_bg_1'>";
+        echo "<td>Prompt Base para o <strong>Sumário Executivo</strong>:<br><small>Instruções de como a IA deve analisar os dados.<br><b style='color:#005A9C;'>Nota:</b> A exigência de saída em HTML já está embutida de forma fixa no sistema, foque apenas no tom e conteúdo.</small></td>";
+        echo "<td><textarea name='prompt' style='width: 90%; height: 120px; padding: 10px;'>" . Html::cleanInputText($this->fields['prompt'] ?? '') . "</textarea></td>";
+        echo "</tr>";
+
+        echo "<tr class='tab_bg_1'>";
+        echo "<td>Prompt Base para o <strong>Status Report</strong>:<br><small>Instruções de como a IA deve analisar os dados das tarefas e andamento.<br><b style='color:#005A9C;'>Nota:</b> A exigência de saída em HTML já está embutida de forma fixa no sistema.</small></td>";
+        echo "<td><textarea name='prompt_status' style='width: 90%; height: 120px; padding: 10px;'>" . Html::cleanInputText($this->fields['prompt_status'] ?? '') . "</textarea></td>";
+        echo "</tr>";
+
         echo "<tr class='tab_bg_1'>";
         echo "<td>Logomarca para o Cabeçalho do PDF:<br><small>(Recomendado: JPG ou PNG, fundo transparente)</small></td>";
         echo "<td>";
